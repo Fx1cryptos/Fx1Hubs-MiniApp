@@ -1,47 +1,59 @@
-# FX1 Digital Hubs – Digital Fashion & Creative Ecosystem on Base
+# Enhanced Vite React TypeScript Template
 
-**A lightweight, immersive onchain experience built natively on Base**  
-Design wearable NFTs, claim your FX1 Onchain Passport, stake and use **$FX1_HUBS**, join creative challenges, and live your digital fashion identity — all inside a beautiful Telegram Mini App.
-
-Live Mini App: https://t.me/Fx1HubsBot  
-Base App Profile: https://base.app/profile/fx1hubs  
-GitHub: https://github.com/Fx1cryptos/Fx1Hubs-MiniApp  
-
-Base Names  
-• **fx1hubs.base.eth** (project)  
-• **olamsfx1.base.eth** (founder)
-
-Twitter/X: https://twitter.com/fx1_hubs  
-Telegram Community: https://t.me/FX1_Hubs  
-
-[![Base](https://img.shields.io/badge/Built%20on-Base-0052FF?style=for-the-badge&logo=base&logoColor=white)](https://base.org)
-[![Telegram Mini App](https://img.shields.io/badge/Telegram-Mini_App-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/Fx1HubsBot)
-[![$FX1_HUBS](https://img.shields.io/badge/%24FX1__HUBS-Live%20on%20Base-00D1FF?style=for-the-badge)](https://dexscreener.com/base/...)
-
+This template includes built-in detection for missing CSS variables between your Tailwind config and CSS files.
 
 ## Features
 
-- Seamless Wallet Connect (Coinbase Smart Wallet, Rainbow, MetaMask, etc.)
-- FX1 Onchain Passport – your reputation & identity layer
-- Digital Fashion Studio – create & mint wearable NFTs
-- $FX1_HUBS utility token – staking, governance, exclusive drops, fee discounts
-- In-app Marketplace for trading digital fashion
-- Weekly creative challenges with $FX1_HUBS + rare NFT rewards
-- Leaderboard & social showcase
+- **CSS Variable Detection**: Automatically detects if CSS variables referenced in `tailwind.config.cjs` are defined in `src/index.css`
+- **Enhanced Linting**: Includes ESLint, Stylelint, and custom CSS variable validation
+- **Shadcn/ui**: Pre-configured with all Shadcn components
+- **Modern Stack**: Vite + React + TypeScript + Tailwind CSS
 
-## Live Contracts on Base Mainnet
+## Available Scripts
 
-| Contract               | Address                                      | Verified |
-|------------------------|----------------------------------------------|----------|
-| $FX1_HUBS Token        | 0x24c42adfb620f3835fcb31fbdf3c1773fac76970               | —        |
-| FX1 Onchain Passport  | https://zora.co/coin/base:0xc4b8dfdc40fdc597ecd5a413c89fb341b017185f?referrer=0x9b889aa4f3da5e96ceab76a4e2be68137a03f29d                                | —        |
-| Wearables NFT          | https://zora.co/@fx1_hubs                                | —        |
-| Marketplace            | https://foundation.app/@fx1_hubs?username=fx1_hubs                             | —        |
+```bash
+# Run all linting (includes CSS variable check)
+npm run lint
 
-## Quick Start (Developers)
+# Check only CSS variables
+npm run check:css-vars
 
-\`\`\`bash
-git clone https://github.com/Fx1cryptos/Fx1Hubs-MiniApp.git
-cd Fx1Hubs-MiniApp
-npm install
-npm run dev
+# Individual linting
+npm run lint:js    # ESLint
+npm run lint:css   # Stylelint
+```
+
+## CSS Variable Detection
+
+The template includes a custom script that:
+
+1. **Parses `tailwind.config.cjs`** to find all `var(--variable)` references
+2. **Parses `src/index.css`** to find all defined CSS variables (`--variable:`)
+3. **Cross-references** them to find missing definitions
+4. **Reports undefined variables** with clear error messages
+
+### Example Output
+
+When CSS variables are missing:
+```
+❌ Undefined CSS variables found in tailwind.config.cjs:
+   --sidebar-background
+   --sidebar-foreground
+   --sidebar-primary
+
+Add these variables to src/index.css
+```
+
+When all variables are defined:
+```
+✅ All CSS variables in tailwind.config.cjs are defined
+```
+
+## How It Works
+
+The detection happens during the `npm run lint` command, which will:
+- Exit with error code 1 if undefined variables are found
+- Show exactly which variables need to be added to your CSS file
+- Integrate seamlessly with your development workflow
+
+This prevents runtime CSS issues where Tailwind classes reference undefined CSS variables.
